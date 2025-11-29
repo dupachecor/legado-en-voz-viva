@@ -1,0 +1,378 @@
+.home {
+  width: 100%;
+}
+
+/* Section styles */
+.section {
+  padding: 4rem 0;
+  background-color: #fcfcfa;
+}
+
+.section:nth-child(even) {
+  background-color: #ffffff;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section__title {
+  font-size: 2.5rem;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-family: var(--font-secondary);
+}
+
+.section__line {
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #4a7c59, #d4915e);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+/* About Section */
+.about__text-intro {
+  max-width: 900px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.about__paragraph {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #555;
+  margin: 0;
+}
+
+.about__paragraph strong {
+  color: #4a7c59;
+  font-weight: 600;
+}
+
+/* Gallery Section */
+.about__gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+  max-height: 600px;
+}
+
+.gallery__item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.gallery__item--large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.gallery__item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.gallery__image {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.gallery__item--large .gallery__image {
+  min-height: 100%;
+}
+
+.gallery__item:hover .gallery__image {
+  transform: scale(1.05);
+}
+
+/* Objectives */
+.objectives {
+  margin-bottom: 3rem;
+}
+
+.objectives__title {
+  font-size: 1.875rem;
+  color: #1a1a1a;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-weight: 700;
+}
+
+.objectives__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.objective-item {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 1.5rem;
+  background-color: #f7f4ef;
+  border-radius: 8px;
+  border-left: 3px solid #4a7c59;
+  transition: all 0.3s ease;
+}
+
+.objective-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.objective-item__number {
+  font-size: 2rem;
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  color: #d4915e;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.objective-item__text {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Services Grid */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+/* Quote Section */
+.quote {
+  max-width: 800px;
+  margin: 4rem auto 0;
+  padding: 3rem;
+  background: linear-gradient(135deg, rgba(74, 124, 89, 0.05), rgba(212, 145, 94, 0.05));
+  border-radius: 16px;
+  border-left: 4px solid #4a7c59;
+  position: relative;
+}
+
+.quote::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  font-size: 5rem;
+  color: rgba(74, 124, 89, 0.2);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.quote__text {
+  font-size: 1.3rem;
+  font-style: italic;
+  color: #333;
+  line-height: 1.8;
+  text-align: center;
+  margin: 0;
+  font-family: var(--font-secondary);
+}
+
+/* Chatbot CTA Section */
+.chatbot-cta {
+  background: linear-gradient(135deg, #f0f7f4 0%, #fef9f3 100%);
+}
+
+.chatbot-cta__content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 3.5rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.chatbot-cta__icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.chatbot-cta__title {
+  font-size: 2rem;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-family: var(--font-secondary);
+}
+
+.chatbot-cta__text {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+
+.chatbot-cta__features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+  background: #f0f7f4;
+  transform: translateY(-2px);
+}
+
+.feature-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.feature-item span:last-child {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+.chatbot-cta__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chatbot-cta__actions .btn {
+  padding: 1rem 3rem;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.chatbot-cta__actions .btn--primary {
+  background: linear-gradient(135deg, #4a7c59, #3a5e45);
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(74, 124, 89, 0.3);
+}
+
+.chatbot-cta__actions .btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 124, 89, 0.4);
+}
+
+.chatbot-cta__note {
+  font-size: 0.9rem;
+  color: #999;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .about__gallery {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .gallery__item--large {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  
+  .gallery__image {
+    min-height: 250px;
+  }
+  
+  .objectives__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .services__grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery__image {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section__title {
+    font-size: 2rem;
+  }
+  
+  .quote {
+    padding: 2rem 1.5rem;
+  }
+  
+  .quote__text {
+    font-size: 1.1rem;
+  }
+  
+  .chatbot-cta__content {
+    padding: 2rem 1.5rem;
+  }
+  
+  .chatbot-cta__title {
+    font-size: 1.5rem;
+  }
+  
+  .chatbot-cta__features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .hero__buttons a {
+    width: 100%;
+  }
+}
+
+    font-size: 0.8125rem;
+    padding: 0.5rem 1rem;
+  }
+}

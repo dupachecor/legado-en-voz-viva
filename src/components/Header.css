@@ -1,0 +1,240 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  z-index: var(--z-fixed);
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.header.scrolled {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: rgba(255, 255, 255, 1);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--header-height);
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-secondary);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.nav__logo:hover {
+  color: #4a7c59;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+  background: transparent;
+}
+
+.logo-text {
+  display: inline-block;
+}
+
+.nav__menu {
+  display: flex;
+  align-items: center;
+}
+
+.nav__list {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav__link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #4a7c59, #d4915e);
+  transition: width 0.3s ease;
+}
+
+.nav__link:hover,
+.nav__link.active {
+  color: #4a7c59;
+}
+
+.nav__link:hover::after,
+.nav__link.active::after {
+  width: 100%;
+}
+
+/* User menu styles */
+.nav__item--user {
+  margin-left: 0.5rem;
+  padding-left: 0;
+  border-left: none;
+}
+
+.nav__link--profile {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #4a7c59, #5a8c69);
+  color: white !important;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.nav__link--profile::after {
+  display: none;
+}
+
+.nav__link--profile:hover {
+  background: linear-gradient(135deg, #3a6c49, #4a7c59);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 124, 89, 0.3);
+}
+
+.user-icon {
+  font-size: 1rem;
+}
+
+.user-name {
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav__link--cta {
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #4a7c59, #5a8c69);
+  color: white !important;
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.nav__link--cta::after {
+  display: none;
+}
+
+.nav__link--cta:hover {
+  background: linear-gradient(135deg, #3a6c49, #4a7c59);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 124, 89, 0.3);
+}
+
+.nav__toggle,
+.nav__close {
+  display: none;
+  font-size: 1.5rem;
+  color: var(--text-dark);
+  background: none;
+  cursor: pointer;
+}
+
+/* Mobile */
+@media screen and (max-width: 968px) {
+  .nav__menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 75%;
+    height: 100vh;
+    background-color: #ffffff;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+    padding: 4rem 2rem;
+    transition: right 0.4s ease;
+  }
+
+  .nav__menu.show-menu {
+    right: 0;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .nav__link {
+    font-size: 1.1rem;
+    color: #333;
+  }
+
+  .nav__item--user {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .nav__link--profile {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .user-name {
+    max-width: none;
+  }
+
+  .nav__close {
+    display: block;
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    color: #333;
+  }
+
+  .nav__toggle {
+    display: block;
+    color: #333;
+  }
+
+  .logo-text {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .nav__logo {
+    font-size: 1rem;
+  }
+
+  .logo-icon {
+    font-size: 1.25rem;
+  }
+
+  .nav__menu {
+    width: 85%;
+  }
+}
